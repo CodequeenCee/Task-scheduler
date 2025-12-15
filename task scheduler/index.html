@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eisenhower's Board</title>
+    <link rel="stylesheet" href="index.css">
+    <script defer src="index.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Eisenhower Board</h1>
+        <div class="controls">
+          <select id="newQuad" title="Create note in quadrant">
+            <option value="q1">Urgent · Important</option>
+            <option value="q2">Not Urgent · Important</option>
+            <option value="q3">Urgent · Not Important</option>
+            <option value="q4">Not Urgent · Not Important</option>
+          </select>
+
+          <!-- New fields: priority + deadline input -->
+          <select id="newPriority" title="Priority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+
+          <input id="newDeadline" type="datetime-local" title="Deadline (optional)" />
+
+          <button id="newNote">New Note</button>
+          <button id="clearAll" class="ghost">Clear</button>
+          <button id="export" class="ghost">Export</button>
+        </div>
+      </header>
+    
+      <main>
+        <div class="board" id="board">
+          <section class="quadrant" data-id="q1" id="q1">
+            <div class="quad-title"><span>Urgent · Important</span><small>Do first</small></div>
+            <div class="placeholder"></div>
+          </section>
+          <section class="quadrant" data-id="q2" id="q2">
+            <div class="quad-title"><span>Not Urgent · Important</span><small>Schedule</small></div>
+            <div class="placeholder"></div>
+          </section>
+          <section class="quadrant" data-id="q3" id="q3">
+            <div class="quad-title"><span>Urgent · Not Important</span><small>Delegate</small></div>
+            <div class="placeholder"></div>
+          </section>
+          <section class="quadrant" data-id="q4" id="q4">
+            <div class="quad-title"><span>Not Urgent · Not Important</span><small>Eliminate</small></div>
+            <div class="placeholder"></div>
+          </section>
+        </div>
+        <footer>
+          Double-click a note to edit content. Click priority badge to cycle priority. Click deadline to edit/clear. Drag notes between quadrants. Changes saved locally.
+        </footer>
+      </main>
+</body>
+</html>

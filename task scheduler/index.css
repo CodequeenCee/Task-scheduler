@@ -1,0 +1,132 @@
+:root{
+    --gap:12px;
+    --quad-bg:#f7f7f8;
+    --note-w:180px;
+    --note-h:140px;
+    --accent:#2b7cff;
+  }
+  *{box-sizing:border-box;
+    font-family:Inter,system-ui,Segoe UI,Arial;
+}
+
+  body{margin:0;
+    padding:16px;
+    background:#eef2f6;
+    color:#111;
+}
+  header{display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:12px;
+}
+  header h1{font-size:18px;
+    margin:0
+}
+  .controls{margin-left:auto;
+    display:flex;
+    gap:8px
+}
+  button{background:var(--accent);
+    color:#fff;
+    border:0;
+    padding:8px 10px;
+    border-radius:6px;
+    cursor:pointer
+}
+  button.ghost{background:#fff;
+    color:var(--accent);
+    border:1px solid rgba(0,0,0,0.08)
+}
+  .board{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:var(--gap);
+    height:78vh;
+  }
+  .quadrant{
+    background:var(--quad-bg);
+    border-radius:8px;
+    padding:10px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.06);
+  }
+  .quad-title{
+    font-weight:600;
+    margin:0 0 8px 0;
+    font-size:13px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .note{
+    width:var(--note-w);
+    min-height:var(--note-h);
+    background:#fff7a8;
+    border-radius:6px;
+    padding:8px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    position:absolute;
+    touch-action:none;
+    -webkit-user-select:none;
+    user-select:none;
+    cursor:grab;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    z-index:1;
+  }
+  .note:active{
+    cursor:grabbing
+}
+  .note .body{
+    flex:1;
+    outline:none;
+    overflow:auto;
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+  .note .meta{
+    display:flex;
+    gap:6px;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px
+}
+  .colors{
+    display:flex;
+    gap:6px
+}
+  .sw{
+    width:16px;
+    height:16px;
+    border-radius:4px;
+    cursor:pointer;
+    border:1px solid rgba(0,0,0,0.06)
+}
+  .actions button{
+    background:transparent;
+    border:0;
+    padding:4px;
+    color:#444;
+    cursor:pointer
+}
+  .placeholder{
+    position:absolute;
+    inset:0;
+    border:2px dashed rgba(0,0,0,0.05);
+    pointer-events:none;
+    border-radius:8px
+}
+  footer{
+    margin-top:10px;
+    font-size:13px;
+    color:#555
+}
+  @media(max-width:800px){
+    .board{
+        grid-template-columns:1fr;
+        grid-template-rows:repeat(4, 1fr)
+    }
+  }
